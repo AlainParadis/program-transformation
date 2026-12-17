@@ -148,15 +148,18 @@ aside hr
 	border: none;
 	cursor: pointer;
 	padding: 0;
+	width: 2.75rem;
+	height: 2.75rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 }
 
+.hamburger img,
 .hamburger svg
 {
 	display: block;
-	width: 100%;
+	width: 1.75rem;
 	height: auto;
 }
 
