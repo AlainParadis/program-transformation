@@ -1,0 +1,195 @@
+/* * * * * * * * * * * * PRINT STYLES * * * * * * * * * * * */
+/* Loaded with media="print". These rules override styles.css. */
+
+@page
+{
+	size: letter;
+	margin: 2cm 1.8cm;
+}
+
+/* * * * * Hide screen-only parts * * * * */
+aside,
+.hamburger,
+.skip-links,
+.top-link
+{
+	display: none !important;
+}
+
+/* * * * * Page and layout * * * * */
+html
+{
+	font-size: 11pt;
+	line-height: 1.45;
+	scroll-behavior: auto;
+}
+
+/* height: 100% and overflow: hidden can make browsers print only one page. */
+html,
+body
+{
+	height: auto;
+	overflow: visible;
+	background: #ffffff;
+}
+
+body
+{
+	color: #000000;
+}
+
+#container
+{
+	display: block;
+	max-width: none;
+	margin: 0 !important;
+}
+
+header,
+main,
+footer
+{
+	margin: 0 !important;
+	overflow: visible;
+}
+
+/* * * * * Text * * * * */
+h1, h2, h3, h4, h5, h6
+{
+	color: #000000;
+	break-after: avoid;
+	page-break-after: avoid;
+}
+
+p,
+li,
+blockquote
+{
+	orphans: 3;
+	widows: 3;
+}
+
+/* Keep each list item on one page. */
+li
+{
+	break-inside: avoid;
+	page-break-inside: avoid;
+}
+
+/* Multi-column boxes split badly across pages, even with one column.
+   styles.css sets column-count: 1 on all lists in main. Remove it. */
+main ul,
+main ol,
+.columns,
+.columns2,
+.columns3
+{
+	columns: auto;
+	column-count: auto;
+}
+
+header h2 { font-size: 22pt; }
+header h3 { font-size: 13pt; }
+
+/* * * * * Links * * * * */
+a,
+a:link,
+a:visited
+{
+	color: #000000;
+	text-decoration: underline;
+	border-bottom: none;
+}
+
+/* Show the URL after each external link. */
+main a[href^="http"]::after,
+footer a[href^="http"]::after
+{
+	content: " (" attr(href) ")";
+	display: inline;
+	margin: 0;
+	font-size: 0.85em;
+	font-weight: normal;
+	transform: none;
+	word-break: break-all;
+}
+
+/* Remove the screen-reader text for "opens in new tab". */
+.external::before
+{
+	content: none;
+}
+
+.external
+{
+	white-space: normal;
+	margin-right: 0;
+}
+
+/* Buttons become plain links. */
+a.btn,
+a.btn-small
+{
+	display: inline;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	font-size: 1rem;
+	background: none;
+	border: none;
+	color: #000000;
+}
+
+/* * * * * Tables * * * * */
+table
+{
+	max-width: 100%;
+	white-space: normal;
+	border-collapse: collapse;
+}
+
+thead { display: table-header-group; }
+
+tr,
+img,
+svg,
+figure,
+pre,
+blockquote
+{
+	break-inside: avoid;
+	page-break-inside: avoid;
+}
+
+th
+{
+	background: none;
+	border-bottom: 2px solid #000000;
+}
+
+td
+{
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	border-bottom: 1px solid #999999;
+}
+
+img,
+svg
+{
+	max-width: 100% !important;
+	height: auto;
+}
+
+/* * * * * Footer * * * * */
+.footer-wrapper
+{
+	position: static;
+	width: auto;
+	margin: 2rem 0 0 0;
+	background: none;
+	border-top: 1px solid #000000;
+}
+
+.footer-inner { padding: 1rem 0 0 0; }
