@@ -5,6 +5,6 @@ _site
 vendor
 .DS_Store
 .ruby-version
-Gemfile
-*.lock
 /.claude
+Gemfile.lock
+.bundle
